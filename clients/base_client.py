@@ -1,16 +1,17 @@
 import requests
 import allure
+from url import Urls
+
 
 class BaseClient:
-    BASE_URL = "https://stellarburgers.education-services.ru/"
+    BASE_URL = Urls.BASE_URL
 
     def __init__(self):
         self.session = requests.Session()
         self.session.headers.update({"Content-Type": "application/json"})
 
-    @allure.step('Отправляем запрос {method} https://stellarburgers.education-services.ru/{path}')
     def request(self, method, path, **kwargs):
         url = self.BASE_URL + path
-        response = self.session.request(method, url, **kwargs)
-        return response
-    
+        with allure.step(f'Отправляем запрос {method} {url}'):
+            response = self.session.request(method, url, **kwargs)
+            return response
